@@ -1,0 +1,68 @@
+<!-- home.html -->
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>首頁 - 我的個人網站</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <nav>
+        <div class="nav-container">
+            <ul class="nav-menu">
+                <li class="nav-item active"><a href="home.html">首頁</a></li>
+                <li class="nav-item"><a href="profile.html">個人資料</a></li>
+                <li class="nav-item"><a href="experience.html">過往經歷</a></li>
+                <li class="nav-item"><a href="hobbies.html">喜愛的活動</a></li>
+                <li class="nav-item"><a href="award.html">我的獎狀</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <section class="active">
+        <div class="content">
+            <h1>歡迎來到我的空間</h1>
+            <p>我是2025DSEER，一名充滿熱情的學生</p>
+            
+            <!-- 新增倒計時模塊 -->
+            <div class="countdown-card">
+                <h2>DSE的到來</h2>
+                <div class="countdown-wrapper">
+                    <span id="days-left">0</span>
+                    <span class="countdown-label">天</span>
+                </div>
+                <p></p>
+            </div>
+
+            <div class="home-features">
+                <div class="feature-card">
+                    <h3>最新動態</h3>
+                    <p>最近正在完成我最後的中學生涯</p>
+                </div>
+                <div class="feature-card">
+                    <h3>技能亮點</h3>
+                    <p>HTML/CSS | JavaScript | ICT</p>
+                </div>
+            </div>
+        </div>
+        <div class="discussion-space"></div>
+        <div class="discussion-section">
+        <h2>對我的建議</h2>
+            <div class="discussion-container">
+                <div class="discussion-input">
+                 <textarea id="discussion-input" placeholder="發表你的建議..."></textarea>
+                 <button id="send-button">發送</button>
+                </div>
+            <div class="discussion-comments" id="discussion-comments">
+                <!-- 評論將在這裡實時顯示 -->
+            </div>
+        </div>
+        <div class="discussion-spac"></div>
+    <footer>
+        <p>&copy; 2025 我的個人博客</p>
+        <p class="disclaimer">以上純屬虛構。</p>
+    </footer>
+    <script src="scripts.js"></script> 
+</body>
+</html>

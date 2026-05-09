@@ -1,0 +1,433 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Microsoft YaHei', sans-serif;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    background: url('1.jpg') no-repeat center center fixed;
+    background-size: cover;
+    min-height: 100vh;
+}
+
+/* 導航欄樣式 */
+nav {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    background: rgba(255, 255, 255, 0.267);
+    backdrop-filter: blur(10px);
+    z-index: 1000;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+}
+
+.nav-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 1rem;
+}
+
+.nav-menu {
+    display: flex;
+    justify-content: center;
+    gap: 2rem;
+    list-style: none;
+}
+
+.nav-item {
+    position: relative;
+    padding: 0.5rem 1rem;
+    transition: all 0.3s ease;
+}
+
+.nav-item a {
+    color: #2c3e50;
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+.nav-item::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background: #4a90e2;
+    transition: width 0.3s ease;
+}
+
+.nav-item:hover::after,
+.nav-item.active::after {
+    width: 100%;
+}
+
+.nav-item:hover a {
+    color: #4a90e2;
+}
+
+/* 頁面內容樣式 */
+section {
+    min-height: 100vh;
+    padding: 8rem 2rem 4rem;
+    opacity: 0;
+    transform: translateY(20px);
+    transition: all 0.6s ease;
+}
+
+section.active {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.content {
+    max-width: 1200px;
+    margin: 0 auto;
+    background: rgba(252, 255, 255, 0.534);
+    padding: 2rem;
+    border-radius: 10px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+}
+
+h1 {
+    color: #2c3e50;
+    margin-bottom: 2rem;
+    font-size: 2.5rem;
+    text-align: center;
+}
+
+/* 首頁特殊樣式 */
+#home .content {
+    background: rgba(255,255,255,0.1);
+    backdrop-filter: blur(5px);
+    color: white;
+}
+
+.home-features {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 2rem;
+    margin-top: 2rem;
+}
+
+.feature-card {
+    background: rgba(255, 255, 255, 0.171);
+    padding: 1.5rem;
+    border-radius: 10px;
+    text-align: center;
+    transition: transform 0.3s ease;
+}
+
+.feature-card:hover {
+    transform: translateY(-5px);
+}
+
+
+/* 響應式設計 */
+@media (max-width: 768px) {
+    .contact-wrapper {
+        grid-template-columns: 1fr;
+    }
+    
+    .nav-menu {
+        flex-wrap: wrap;
+        gap: 1rem;
+    }
+    
+    section {
+        padding: 6rem 1rem 2rem;
+    }
+}
+/* 倒計時樣式 */
+.countdown-card {
+    background: rgba(255,255,255,0.15);
+    padding: 2rem;
+    border-radius: 15px;
+    text-align: center;
+    margin: 2rem auto;
+    max-width: 400px;
+    backdrop-filter: blur(5px);
+    transition: transform 0.3s ease;
+}
+
+.countdown-card:hover {
+    transform: translateY(-5px);
+}
+
+.countdown-wrapper {
+    display: flex;
+    justify-content: center;
+    align-items: baseline;
+    gap: 0.5rem;
+    margin: 1.5rem 0;
+}
+
+#days-left {
+    font-size: 3.5rem;
+    font-weight: bold;
+    color: #ffd700;
+    text-shadow: 0 0 10px rgba(255,215,0,0.3);
+}
+
+.countdown-label {
+    font-size: 1.2rem;
+    color: rgba(0, 255, 225, 0.9);
+}
+
+.countdown-card h2 {
+    color: rgb(0, 255, 242);
+    margin-bottom: 0.5rem;
+}
+
+.countdown-card p {
+    color: rgba(0, 255, 229, 0.9);
+    font-size: 0.9rem;
+}
+/* 獎狀頁面樣式 */
+.awards-grid {
+    display: grid;
+    gap: 2rem;
+    margin-top: 2rem;
+}
+
+.award-card {
+    background: white;
+    border-radius: 10px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    overflow: hidden;
+    transition: transform 0.3s ease;
+    display: grid;
+    grid-template-columns: 300px 1fr;
+}
+
+.award-card:hover {
+    transform: translateY(-5px);
+}
+
+.certificate-frame {
+    background: #f8f9fa;
+    padding: 1rem;
+    border-right: 2px solid #eee;
+}
+
+.certificate-img {
+    width: 100%;
+    height: 200px;
+    object-fit: contain;
+    border-radius: 5px;
+    transition: opacity 0.3s ease;
+}
+
+.certificate-img:hover {
+    opacity: 0.9;
+}
+
+.award-info {
+    padding: 1.5rem;
+}
+
+.award-date {
+    color: #666;
+    font-size: 0.9rem;
+    margin: 0.5rem 0;
+}
+
+.issuing-org {
+    margin-top: 1rem;
+    padding: 0.5rem;
+    background: #f5f7fa;
+    border-radius: 5px;
+    font-weight: bold;
+    color: #4a90e2;
+}
+
+@media (max-width: 768px) {
+    .award-card {
+        grid-template-columns: 1fr;
+    }
+    
+    .certificate-frame {
+        border-right: none;
+        border-bottom: 2px solid #eee;
+    }
+}
+/* 圖片縮放效果 */
+.zoom-mode {
+    transform: scale(2);
+    z-index: 1000;
+    cursor: zoom-out;
+    transition: transform 0.3s ease;
+}
+/* 返回頂部按鈕 */
+.back-to-top {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    width: 40px;
+    height: 40px;
+    background: rgba(76, 175, 80, 0.8);
+    border-radius: 50%;
+    cursor: pointer;
+    display: none;
+    justify-content: center;
+    align-items: center;
+    transition: all 0.3s ease;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+    z-index: 999;
+}
+
+.back-to-top::after {
+    content: '↑';
+    color: white;
+    font-size: 1.2em;
+    font-weight: bold;
+}
+
+.back-to-top:hover {
+    background: #4CAF50;
+    transform: translateY(-3px);
+}
+footer {
+    background-color: #8f8f8f70;
+    color: white;
+    text-align: center; /* 使所有內容居中 */
+    padding: 10px 0;
+    position: fixed;
+    width: 100%;
+    bottom: 0;
+}
+
+/* 特殊聲明樣式 */
+.disclaimer {
+    color: rgb(151, 9, 9); /* 設置字體顏色為紅色 */
+    font-size: 14px; /* 設置字體大小 */
+    margin-top: 5px; /* 添加一些間距 */
+}
+.button {
+    display: inline-block;
+    padding: 10px 20px;
+    background-color: #00c3ff;
+    color: rgb(0, 0, 0);
+    text-decoration: none;
+    border-radius: 5px;
+    transition: background-color 0.3s;
+}
+/* 討論區樣式 */
+.discussion-section {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    background-color: rgba(255, 255, 255, 0.744);
+    padding: 20px;
+    border-top-left-radius: 15px;
+    border-top-right-radius: 15px;
+    box-shadow: 0 -4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.discussion-section h2 {
+    margin-bottom: 20px;
+}
+
+.discussion-container {
+    display: flex;
+    justify-content: space-between;
+}
+
+.discussion-input {
+    display: flex;
+    flex-direction: column;
+    width: 45%;
+}
+
+.discussion-input textarea {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    margin-bottom: 10px;
+}
+
+.discussion-input button {
+    padding: 10px 20px;
+    background-color: #ff0000;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+.discussion-input button:hover {
+    background-color: #cc0000;
+}
+
+.discussion-comments {
+    width: 45%;
+    height: 150px;
+    overflow-y: auto;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    padding: 10px;
+    background-color: #f9f9f9;
+}
+
+.discussion-comments li {
+    background-color: white;
+    padding: 10px;
+    margin-bottom: 10px;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+}
+.discussion-space {
+    height: 300px; /* 根據討論區的高度調整 */
+}
+.discussion-spac {
+    height: 100px; 
+    background-color: rgba(0, 0, 0, 0);
+}
+.audio-archive {
+    margin-top: 2rem;
+    text-align: center;
+}
+
+.audio-archive h3 {
+    color: #2c3e50;
+}
+
+audio {
+    display: block;
+    margin: 0 auto;
+    max-width: 100%;
+}
+.breathing-text {
+    font-size: 1.5rem;
+    color: rgba(255, 255, 255, 1);
+    animation: breathing 3s ease-in-out infinite;
+}
+
+@keyframes breathing {
+    0% {
+        color: rgba(255, 0, 0, 1); /* 紅色 */
+    }
+    25% {
+        color: rgba(0, 255, 0, 1); /* 綠色 */
+    }
+    50% {
+        color: rgb(7, 234, 196); /* 藍色 */
+    }
+    75% {
+        color: rgba(255, 255, 0, 1); /* 黃色 */
+    }
+    100% {
+        color: rgba(255, 0, 0, 1); /* 紅色 */
+    }
+}
